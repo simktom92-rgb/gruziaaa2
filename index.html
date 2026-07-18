@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoNest - аренда недвижимости и хостелов в Грузии</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://img.localiba.ge">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GeoNest">
+      <span class="brand-mark">GN</span>
+      <span>GeoNest</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#catalog">Каталог</a>
+      <a href="#map">Карта</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#publish">Сдать жилье</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="viewBtn" title="Сменить вид" aria-label="Сменить вид">▦</button>
+      <button class="icon-btn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=2200&q=85" alt="Современная квартира">
+      </div>
+      <div class="hero-copy">
+        <p class="kicker">Грузия · аренда · хостелы</p>
+        <h1>Жилье, которое хочется открыть крупным планом</h1>
+        <p>Каталог с более чистыми фото, галереями в каждом объявлении, хостелами, быстрыми сценариями поиска и интерактивным сравнением.</p>
+      </div>
+      <form class="search-panel" id="searchForm">
+        <label>
+          <span>Город</span>
+          <select id="cityFilter">
+            <option value="all">Вся Грузия</option>
+            <option value="Тбилиси">Тбилиси</option>
+            <option value="Батуми">Батуми</option>
+            <option value="Рустави">Рустави</option>
+            <option value="Бакуриани">Бакуриани</option>
+            <option value="Уреки">Уреки</option>
+            <option value="Кутаиси">Кутаиси</option>
+            <option value="Мцхета">Мцхета</option>
+          </select>
+        </label>
+        <label>
+          <span>Тип</span>
+          <select id="typeFilter">
+            <option value="all">Любой тип</option>
+            <option value="long">Долгосрочно</option>
+            <option value="daily">Посуточно</option>
+            <option value="hostel">Хостел</option>
+            <option value="sale">Продажа</option>
+          </select>
+        </label>
+        <label>
+          <span>Бюджет до</span>
+          <input id="priceFilter" type="number" min="0" placeholder="1000">
+        </label>
+        <button type="submit">Найти</button>
+      </form>
+    </section>
+
+    <section class="stats" aria-label="Показатели каталога">
+      <div><strong>18</strong><span>объектов в демо</span></div>
+      <div><strong>66</strong><span>фото в галереях</span></div>
+      <div><strong>7</strong><span>городов Грузии</span></div>
+      <div><strong>от 35 лари</strong><span>хостелы и комнаты</span></div>
+    </section>
+
+    <section class="workspace" id="catalog">
+      <aside class="filters" aria-label="Фильтры">
+        <div class="filter-head">
+          <h2>Фильтры</h2>
+          <button id="resetBtn">Сброс</button>
+        </div>
+        <label class="search-field">
+          <span>Поиск</span>
+          <input id="textSearch" type="search" placeholder="море, балкон, хостел, отопление">
+        </label>
+        <div class="chips" id="quickChips">
+          <button data-chip="Тбилиси">Тбилиси</button>
+          <button data-chip="Батуми">Батуми</button>
+          <button data-chip="хостел">Хостел</button>
+          <button data-chip="море">У моря</button>
+          <button data-chip="балкон">Балкон</button>
+          <button data-chip="отопление">Отопление</button>
+        </div>
+        <label>
+          <span>Сортировка</span>
+          <select id="sortSelect">
+            <option value="featured">Рекомендуемые</option>
+            <option value="priceAsc">Сначала дешевле</option>
+            <option value="priceDesc">Сначала дороже</option>
+            <option value="areaDesc">Больше площадь</option>
+          </select>
+        </label>
+        <label class="range-field">
+          <span>Комнат минимум: <b id="roomsValue">0</b></span>
+          <input id="roomsFilter" type="range" min="0" max="5" value="0">
+        </label>
+        <label class="toggle">
+          <input id="galleryOnly" type="checkbox">
+          <span>Только с 3+ фото</span>
+        </label>
+        <div class="category-list">
+          <h3>Разделы</h3>
+          <p>Квартиры долгосрочно <b>9</b></p>
+          <p>Посуточная аренда <b>5</b></p>
+          <p>Хостелы и комнаты <b>4</b></p>
+          <p>Дома у моря <b>3</b></p>
+        </div>
+      </aside>
+
+      <section class="results">
+        <div class="results-top">
+          <div>
+            <p class="kicker">Подборка</p>
+            <h2>Свежие объявления</h2>
+          </div>
+          <span id="resultCount"></span>
+        </div>
+        <div class="map-strip" id="map">
+          <div class="map-copy">
+            <p class="kicker">Интерактив</p>
+            <h3>Быстрый выбор района</h3>
+            <p id="mapHint">Нажмите город, чтобы отфильтровать каталог.</p>
+          </div>
+          <div class="pin-board" id="pinBoard"></div>
+        </div>
+        <div class="grid" id="listingGrid"></div>
+      </section>
+    </section>
+
+    <section class="compare" id="compare">
+      <div>
+        <p class="kicker">Сравнение</p>
+        <h2>Выбранные варианты</h2>
+      </div>
+      <div id="compareList" class="compare-list">Добавьте объявления кнопкой “Сравнить”.</div>
+    </section>
+
+    <section class="publish" id="publish">
+      <div>
+        <p class="kicker">Для владельцев</p>
+        <h2>Сдайте объект заметно</h2>
+        <p>В демо есть сценарий публикации: фото, цена, район, параметры, удобства и VIP-продвижение.</p>
+      </div>
+      <button id="publishBtn">Публиковать объявление</button>
+    </section>
+  </main>
+
+  <dialog id="listingDialog">
+    <button class="close" id="closeDialog" aria-label="Закрыть">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <dialog id="publishDialog">
+    <button class="close" id="closePublish" aria-label="Закрыть">×</button>
+    <form class="publish-form">
+      <p class="kicker">Новое объявление</p>
+      <h2>Публикация объекта</h2>
+      <input placeholder="Название объекта">
+      <div class="form-row">
+        <input placeholder="Город">
+        <input placeholder="Цена">
+      </div>
+      <textarea placeholder="Описание, удобства, контакты"></textarea>
+      <button type="button" id="fakePublish">Предпросмотр</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
